@@ -1,50 +1,63 @@
-# Welcome to your Expo app 👋
+First create project using "npx create-expo-app@latest"
+// https://reactnative.dev/docs/environment-setup
+next run project using "npx expo start"
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+then next run command "npm run reset-project" -- enter "n"
 
-## Get started
+@ install some pack for first stage
+npm i nativewind tailwindcss react-native-reanimated react-native-safe-area-context
 
-1. Install dependencies
+@ next init tailwdcss
+npx tailwindcss init
 
-   ```bash
-   npm install
-   ```
+after added this config into -- tailwindcss.config.js
 
-2. Start the app
+/** @type {import('tailwindcss').Config} \*/
+module.exports = {
+content: ["./app/**/.{js,jsx,ts,tsx}", "./components/\*\*/.{js,jsx,ts,tsx}"],
+presets: [require("nativewind/preset")],
+theme: {
+extend: {},
+},
+plugins: [],
+};
 
-   ```bash
-   npx expo start
-   ```
+then added "global.css" file in app folder and added
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+this
 
-In the output, you'll find options to open the app in a
+@ then create file in root dir "babel.config.js" -- create manually then added
+module.exports = function (api) {
+api.cache(true);
+return {
+presets: [
+["babel-preset-expo", { jsxImportSource: "nativewind" }],
+"nativewind/babel",
+],
+};
+};
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+@ then create metro bundle open in terminal added
+npx expo customize metro.config.js
+after create file then override this code
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require('nativewind/metro');
 
-## Get a fresh project
+const config = getDefaultConfig(\_\_dirname)
 
-When you're ready, run:
+module.exports = withNativeWind(config, { input: './app/global.css' })
 
-```bash
-npm run reset-project
-```
+---
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+then added inside root app \_layout.tsx import global.css "./global.css"
 
-## Learn more
+@then also create file in root dir manually
+nativewind-env.d.ts
+then added this line
+/// <reference types="nativewind/types" />
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+@ then chane metro config file
+./global.css to ./app/global.css
